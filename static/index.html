@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PathFinder — Algorithm Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <div>
+        <div class="logo-title">PathFinder</div>
+        <div class="logo-sub">Algorithm Visualizer</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill" id="stat-visited">
+        <span class="stat-label">EXPLORED</span>
+        <span class="stat-val" id="visited-count">—</span>
+      </div>
+      <div class="stat-pill" id="stat-path">
+        <span class="stat-label">PATH LEN</span>
+        <span class="stat-val" id="path-count">—</span>
+      </div>
+      <div class="stat-pill" id="stat-time">
+        <span class="stat-label">TIME</span>
+        <span class="stat-val" id="time-val">—</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+
+      <div class="panel">
+        <div class="panel-label">ALGORITHMS</div>
+        <div class="algo-buttons">
+          <button class="algo-btn active" data-algo="astar">
+            <span class="algo-tag">A*</span>
+            <span class="algo-name">A-Star Search</span>
+            <span class="algo-badge optimal">OPTIMAL</span>
+          </button>
+          <button class="algo-btn" data-algo="bfs">
+            <span class="algo-tag">BFS</span>
+            <span class="algo-name">Breadth-First</span>
+            <span class="algo-badge optimal">OPTIMAL</span>
+          </button>
+          <button class="algo-btn" data-algo="dfs">
+            <span class="algo-tag">DFS</span>
+            <span class="algo-name">Depth-First</span>
+            <span class="algo-badge suboptimal">SUBOPTIMAL</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">SET GRID</div>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="wall" title="Draw walls">
+            <svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>
+            Wall
+          </button>
+          <button class="mode-btn" data-mode="start" title="Place start">
+            <svg viewBox="0 0 16 16" fill="currentColor"><polygon points="2,2 14,8 2,14"/></svg>
+            Start
+          </button>
+          <button class="mode-btn" data-mode="end" title="Place end">
+            <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2" fill="var(--bg)"/></svg>
+            End
+          </button>
+          <button class="mode-btn" data-mode="erase" title="Erase">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M12 2L14 4 6 12H4V10L12 2Z M2 14H14V15H2Z"/></svg>
+            Erase
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">EXECUTION SPEED</div>
+        <div class="speed-control">
+          <span class="speed-label">SLOW</span>
+          <input type="range" id="speed-slider" min="1" max="5" value="3" class="slider"/>
+          <span class="speed-label">FAST</span>
+        </div>
+        <div class="speed-display" id="speed-display">NORMAL</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">AUTOMATE MAZE</div>
+        <div class="preset-buttons">
+          <button class="preset-btn" id="maze-btn">⬡ Generate Maze</button>
+          <button class="preset-btn" id="random-btn">✦ Random Walls</button>
+        </div>
+      </div>
+
+      <div class="panel actions-panel">
+        <button class="run-btn" id="run-btn">
+          <span class="run-icon">▶</span>
+          <span>RUN ALGORITHM</span>
+        </button>
+        <div class="secondary-actions">
+          <button class="sec-btn" id="clear-path-btn">Clear Path</button>
+          <button class="sec-btn danger" id="clear-all-btn">Reset Grid</button>
+        </div>
+      </div>
+
+      <div class="panel legend-panel">
+        <div class="panel-label">LEGEND</div>
+        <div class="legend">
+          <div class="legend-item"><span class="leg-dot start-dot"></span>Start node</div>
+          <div class="legend-item"><span class="leg-dot end-dot"></span>End node</div>
+          <div class="legend-item"><span class="leg-dot wall-dot"></span>Wall / obstacle</div>
+          <div class="legend-item"><span class="leg-dot visited-dot"></span>Explored node</div>
+          <div class="legend-item"><span class="leg-dot path-dot"></span>Shortest path</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <div class="grid-container">
+      <div class="grid-header">
+        <div class="grid-info" id="grid-info">Click to place walls · Shift+drag to erase</div>
+        <div class="algo-display" id="algo-display">A* SEARCH</div>
+      </div>
+      <div class="grid-wrap">
+        <canvas id="grid-canvas"></canvas>
+        <div class="grid-overlay" id="grid-overlay"></div>
+      </div>
+      <div class="grid-footer">
+        <span id="status-text" class="status-idle">SELECT MODE → DRAW → RUN</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html> 
